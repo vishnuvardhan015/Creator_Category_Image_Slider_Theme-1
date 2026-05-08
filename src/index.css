@@ -1,0 +1,5 @@
+@import url('./styles/globals.css');
+@import url('./styles/animations.css');
+@import url('./styles/scrollbar.css');
+@import url('./styles/utilities.css');
+@import "tailwindcss";

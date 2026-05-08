@@ -1,0 +1,191 @@
+@keyframes particleDrift {
+  to {
+    background-position: 132px 132px, 210px 218px, 260px 246px;
+  }
+}
+
+@keyframes meshPan {
+  to {
+    background-position: 72px 72px, 72px 72px;
+  }
+}
+
+@keyframes raysSweep {
+  0%,
+  100% {
+    transform: translateX(-4%) rotate(-1deg);
+  }
+
+  50% {
+    transform: translateX(4%) rotate(1deg);
+  }
+}
+
+@keyframes fogDrift {
+  0%,
+  100% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.04);
+  }
+}
+
+@keyframes cinematicBreath {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+}
+
+@keyframes horizonPulse {
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: translate3d(-50%, 0, -120px) scale(1);
+  }
+
+  50% {
+    opacity: 0.88;
+    transform: translate3d(-50%, -1.6%, -120px) scale(1.045);
+  }
+}
+
+@keyframes panelFloatLeft {
+  0%,
+  100% {
+    transform: translate3d(-14px, 0, -60px) rotate(-8deg);
+  }
+
+  50% {
+    transform: translate3d(10px, -1.4%, -60px) rotate(-6deg);
+  }
+}
+
+@keyframes panelFloatRight {
+  0%,
+  100% {
+    transform: translate3d(14px, 0, -70px) rotate(7deg);
+  }
+
+  50% {
+    transform: translate3d(-10px, 1.4%, -70px) rotate(5deg);
+  }
+}
+
+@keyframes veilDrift {
+  0%,
+  100% {
+    opacity: 0.34;
+    filter: blur(0);
+  }
+
+  50% {
+    opacity: 0.52;
+    filter: blur(1.5px);
+  }
+}
+
+@keyframes mistSlide {
+  0%,
+  100% {
+    transform: translate3d(-2%, 0, 20px) scale(1);
+  }
+
+  50% {
+    transform: translate3d(2%, -8px, 20px) scale(1.035);
+  }
+}
+
+@keyframes activeBreath {
+  0%,
+  100% {
+    box-shadow:
+      0 34px 105px rgba(0, 0, 0, 0.5),
+      0 0 42px color-mix(in srgb, var(--card-color) 34%, transparent),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  50% {
+    box-shadow:
+      0 44px 130px rgba(0, 0, 0, 0.62),
+      0 0 76px color-mix(in srgb, var(--card-color) 52%, transparent),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  }
+}
+
+@keyframes cardParticleDrift {
+  to {
+    background-position: 96px 120px, 180px 216px;
+  }
+}
+
+.fade-up {
+  animation: fadeUp 700ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+.floating-animation {
+  animation: softFloat 3s ease-in-out infinite;
+}
+
+.slide-reveal {
+  animation: slideReveal 700ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+.glow-motion {
+  animation: glowMotion 3s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes softFloat {
+  0%,
+  100% {
+    transform: translateY(-6px);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes slideReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+
+@keyframes glowMotion {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px rgba(0, 245, 255, 0.22));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 24px rgba(255, 215, 0, 0.22));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 160ms !important;
+  }
+}

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Creator Discovery — Premium 3D Slider</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+@property --angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--indigo:#6C63FF;--pink:#FF6FA3;--teal:#00F5CC;--gold:#FFB347;--void:#03020A}
+html,body{height:100%;overflow-x:hidden;background:var(--void);color:#fff;font-family:'DM Sans',sans-serif;cursor:none}
+/* CURSOR */
+.cur-dot,.cur-ring{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;mix-blend-mode:difference;top:0;left:0;transform:translate(-50%,-50%)}
+.cur-dot{width:10px;height:10px;background:#fff}
+.cur-ring{width:36px;height:36px;border:1.5px solid var(--indigo);opacity:.7}
+/* BACKGROUND */
+.bg-wrap{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.mesh{position:absolute;inset:-30%;animation:meshMove 20s ease-in-out infinite;filter:blur(60px);opacity:.6;
+  background:radial-gradient(circle at 20% 25%,rgba(108,99,255,.25),transparent 30%),radial-gradient(circle at 75% 20%,rgba(255,111,163,.2),transparent 28%),radial-gradient(circle at 50% 75%,rgba(0,245,204,.15),transparent 32%),linear-gradient(135deg,#03020A,#0a0720 50%,#03020A)}
+@keyframes meshMove{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-3%,2%) scale(1.05)}}
+.orb{position:absolute;border-radius:50%;filter:blur(60px)}
+.orb-1{width:620px;height:620px;left:-10%;top:5%;background:radial-gradient(circle,rgba(108,99,255,.2),transparent 65%);opacity:.16;animation:orbA 14s ease-in-out infinite}
+.orb-2{width:540px;height:540px;right:-12%;top:15%;background:radial-gradient(circle,rgba(255,111,163,.22),transparent 65%);opacity:.15;animation:orbB 18s ease-in-out infinite}
+.orb-3{width:700px;height:700px;left:20%;bottom:-18%;background:radial-gradient(circle,rgba(0,245,204,.15),transparent 65%);opacity:.13;animation:orbA 22s ease-in-out infinite}
+.orb-4{width:450px;height:450px;right:15%;bottom:5%;background:radial-gradient(circle,rgba(255,179,71,.18),transparent 65%);opacity:.14;animation:orbB 16s ease-in-out infinite}
+@keyframes orbA{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-35px) scale(1.06)}}
+@keyframes orbB{0%,100%{transform:translate(0,0)}50%{transform:translate(-25px,30px) scale(1.05)}}
+.particle{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 6px rgba(255,255,255,.5)}
+@keyframes pUp{0%{transform:translateY(20px);opacity:0}15%{opacity:.6}85%{opacity:.4}100%{transform:translateY(-110px);opacity:0}}
+.scanlines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,.015) 3px,rgba(255,255,255,.015) 4px);pointer-events:none}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 20%,rgba(3,2,10,.5) 70%,rgba(3,2,10,.95) 100%)}
+/* CORNER HUD */
+.hud-corner{position:fixed;z-index:30;width:28px;height:28px;pointer-events:none}
+.hud-corner::before,.hud-corner::after{content:'';position:absolute;background:rgba(108,99,255,.35)}
+.hud-tl{top:18px;left:18px}.hud-tl::before{top:0;left:0;width:28px;height:1.5px}.hud-tl::after{top:0;left:0;width:1.5px;height:28px}
+.hud-tr{top:18px;right:18px}.hud-tr::before{top:0;right:0;width:28px;height:1.5px}.hud-tr::after{top:0;right:0;width:1.5px;height:28px}
+.hud-bl{bottom:18px;left:18px}.hud-bl::before{bottom:0;left:0;width:28px;height:1.5px}.hud-bl::after{bottom:0;left:0;width:1.5px;height:28px}
+.hud-br{bottom:18px;right:18px}.hud-br::before{bottom:0;right:0;width:28px;height:1.5px}.hud-br::after{bottom:0;right:0;width:1.5px;height:28px}
+/* NAV BAR */
+.top-nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:14px;padding:10px 22px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(18px);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.top-nav .logo{color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;letter-spacing:0}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:#00F5CC;box-shadow:0 0 10px #00F5CC;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+/* MAIN */
+.main-wrap{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:100px 20px 60px}
+/* HERO */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.25);font-size:12px;font-weight:600;color:var(--indigo);letter-spacing:.06em;margin-bottom:20px;box-shadow:0 0 20px rgba(108,99,255,.15)}
+.hero-h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.5rem,6.5vw,5.2rem);line-height:1.08;letter-spacing:-.03em;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .28em}
+.hero-h1 .word{display:inline-block;background:linear-gradient(100deg,var(--indigo),var(--pink) 50%,var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;opacity:0;transform:translateY(36px);animation:wordUp .85s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes wordUp{to{opacity:1;transform:translateY(0)}}
+.glow-line{width:240px;height:2px;margin:18px auto 0;background:linear-gradient(90deg,transparent,var(--teal),transparent);box-shadow:0 0 24px rgba(0,245,204,.6);opacity:0;animation:fadeIn .8s .7s forwards}
+.subtitle{max-width:560px;text-align:center;margin:18px auto 0;font-size:17px;line-height:1.65;color:rgba(255,255,255,.5);opacity:0;animation:fadeIn .8s .5s forwards}
+@keyframes fadeIn{to{opacity:1}}
+.stats{display:flex;gap:36px;margin-top:28px;opacity:0;animation:fadeIn .8s .9s forwards}
+.stat{text-align:center}.stat strong{display:block;font-family:'Syne',sans-serif;font-size:22px;font-weight:800;background:linear-gradient(135deg,#fff,var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.stat span{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.06em;text-transform:uppercase}
+/* CAROUSEL */
+.carousel-wrap{position:relative;width:100%;max-width:1200px;height:480px;margin-top:40px;transform:translateZ(0)}
+.carousel-stage{position:absolute;left:50%;top:0;width:320px;height:440px;transform:translateX(-50%);transform-style:preserve-3d;perspective:1400px}
+.card{position:absolute;inset:0;border-radius:28px;overflow:visible;will-change:transform,opacity,filter;
+  transition:transform .75s cubic-bezier(.22,1,.36,1),opacity .65s ease,filter .55s ease;cursor:pointer}
+.card.pos-center{transform:perspective(1400px) rotateY(0) translateZ(120px) scale(1);opacity:1;filter:blur(0);z-index:10}
+.card.pos-left{transform:perspective(1400px) rotateY(28deg) translate3d(-280px,0,-80px) scale(.84);opacity:.52;filter:blur(1.5px);z-index:5}
+.card.pos-right{transform:perspective(1400px) rotateY(-28deg) translate3d(280px,0,-80px) scale(.84);opacity:.52;filter:blur(1.5px);z-index:5}
+.card.pos-far-left{transform:perspective(1400px) rotateY(48deg) translate3d(-460px,0,-200px) scale(.64);opacity:.2;filter:blur(4px);z-index:1}
+.card.pos-far-right{transform:perspective(1400px) rotateY(-48deg) translate3d(460px,0,-200px) scale(.64);opacity:.2;filter:blur(4px);z-index:1}
+.card.pos-hidden{transform:perspective(1400px) rotateY(0) translate3d(0,0,-500px) scale(.4);opacity:0;filter:blur(12px);z-index:0;pointer-events:none}
+/* ACTIVE FLOAT */
+.card.pos-center .card-inner{animation:cardFloat 3.5s ease-in-out infinite}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+/* CARD INNER */
+.card-inner{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column}
+/* ACTIVE CARD — no light effects */
+.card-img{width:100%;height:190px;object-fit:cover;display:block;flex-shrink:0}
+.accent-bar{height:2.5px;flex-shrink:0}
+.card-body{display:flex;flex-direction:column;flex:1;padding:14px 18px 16px}
+.cat-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:rgba(255,255,255,.5);margin-bottom:8px;width:fit-content}
+.card-title{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;line-height:1.2;-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+.card-desc{font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.55);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:auto;min-height:38px}
+.card-rating{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px}
+.card-rating .stars{color:#FFB347;letter-spacing:1px;font-size:11px}
+.card-rating strong{color:rgba(255,255,255,.9)}.card-rating span{color:rgba(255,255,255,.35);font-size:11px}
+.card-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);margin-top:8px;width:fit-content}
+.card-cta{margin-top:10px;width:100%;padding:11px 0;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);backdrop-filter:blur(10px);color:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:all .3s ease;letter-spacing:.02em}
+.card-cta:hover{background:rgba(255,255,255,.1);transform:scale(1.02)}
+/* CONTROLS */
+.controls{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:16px;position:relative;z-index:20}
+.arrows{display:flex;align-items:center;gap:16px}
+.arr-btn{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);backdrop-filter:blur(12px);color:rgba(255,255,255,.8);font-size:20px;cursor:pointer;display:grid;place-items:center;transition:all .3s ease}
+.arr-btn:hover{transform:scale(1.08)}
+.arr-btn:active{transform:scale(.94)}
+.center-label{text-align:center}
+.center-label .cat-name{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;display:block;margin-bottom:2px}
+.center-label .hint{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.dots{display:flex;gap:6px;align-items:center}
+.dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.2);border:none;cursor:pointer;transition:all .35s cubic-bezier(.22,1,.36,1);padding:0}
+.dot.active{width:28px;background:var(--indigo)}
+@media(max-width:768px){.carousel-stage{transform:translateX(-50%) scale(.65)}.stats{gap:20px}.hero-h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<div class="cur-dot" id="curDot"></div>
+<div class="cur-ring" id="curRing"></div>
+<div class="hud-corner hud-tl"></div><div class="hud-corner hud-tr"></div><div class="hud-corner hud-bl"></div><div class="hud-corner hud-br"></div>
+
+<div class="bg-wrap">
+  <div class="mesh"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="orb orb-4"></div>
+  <div id="particles"></div>
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+</div>
+
+<nav class="top-nav"><span class="logo">CreatorFlow</span><span style="color:rgba(255,255,255,.3)">|</span><span class="pulse-dot"></span><span>Live Discovery</span></nav>
+
+<div class="main-wrap">
+  <div class="eyebrow">✦ Creator Discovery Platform</div>
+  <h1 class="hero-h1" id="heroH1"></h1>
+  <div class="glow-line"></div>
+  <p class="subtitle">Browse talented professionals across creative disciplines and discover the perfect creator for your next project.</p>
+  <div class="stats">
+    <div class="stat"><strong>2.4M+</strong><span>Creators</span></div>
+    <div class="stat"><strong>180+</strong><span>Countries</span></div>
+    <div class="stat"><strong>98%</strong><span>Satisfaction</span></div>
+  </div>
+
+  <div class="carousel-wrap" id="carouselWrap">
+    <div class="carousel-stage" id="stage"></div>
+  </div>
+
+  <div class="controls">
+    <div class="arrows">
+      <button class="arr-btn" id="prevBtn" aria-label="Previous">‹</button>
+      <div class="center-label"><span class="cat-name" id="catLabel"></span><span class="hint">Use arrows or swipe</span></div>
+      <button class="arr-btn" id="nextBtn" aria-label="Next">›</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</div>
+
+<script>
+const DATA=[
+  {id:1,title:"Graphic Designers",desc:"Masters of visual identity, branding & print design",img:"photo-1561070791-2526d30994b5",rating:4.9,count:"18.2K",accent:"#6C63FF",icon:"🎨",tag:"Design"},
+  {id:2,title:"Content Creators",desc:"Storytellers driving engagement across every platform",img:"photo-1611162617474-5b21e879e113",rating:4.8,count:"34.5K",accent:"#FF6FA3",icon:"✨",tag:"Content"},
+  {id:3,title:"Video Editors",desc:"Cinematic visionaries who cut reality into art",img:"photo-1574717024653-61fd2cf4d44d",rating:4.9,count:"9.8K",accent:"#00F5CC",icon:"🎬",tag:"Video"},
+  {id:4,title:"Motion Designers",desc:"Breathing life into static ideas with fluid animation",img:"photo-1558618666-fcd25c85cd64",rating:4.7,count:"7.1K",accent:"#FFB347",icon:"☄️",tag:"Motion"},
+  {id:5,title:"UI/UX Designers",desc:"Architects of seamless digital human experiences",img:"photo-1586717791821-3f44a563fa4c",rating:4.9,count:"22.3K",accent:"#7B61FF",icon:"📐",tag:"UI/UX"},
+  {id:6,title:"Photographers",desc:"Capturing fleeting moments as timeless visual poetry",img:"photo-1452587925148-ce544e77e70d",rating:4.8,count:"41.0K",accent:"#FF8C69",icon:"📸",tag:"Photo"},
+  {id:7,title:"AI Artists",desc:"Pioneers merging machine intelligence with human vision",img:"photo-1686191128892-3b37add4c844",rating:4.7,count:"5.6K",accent:"#00CFFF",icon:"🤖",tag:"AI Art"},
+  {id:8,title:"Music Producers",desc:"Sonic architects building worlds through rhythm & sound",img:"photo-1493225457124-a3eb161ffa5f",rating:4.9,count:"13.7K",accent:"#FF6B6B",icon:"🎹",tag:"Music"}
+];
+const N=DATA.length;
+let active=0,autoTimer;
+
+// Particles
+const pCont=document.getElementById('particles');
+for(let i=0;i<28;i++){const s=document.createElement('span');s.className='particle';const sz=2+i%3;Object.assign(s.style,{left:(i*17.3+5)%100+'%',top:(i*23.7+10)%100+'%',width:sz+'px',height:sz+'px',animation:`pUp ${6+i%13}s linear infinite`,animationDelay:i%7+'s'});pCont.appendChild(s)}
+
+// Hero words
+const words="Explore millions of creators".split(' ');
+const h1El=document.getElementById('heroH1');
+words.forEach((w,i)=>{const sp=document.createElement('span');sp.className='word';sp.textContent=w;sp.style.animationDelay=i*.12+'s';h1El.appendChild(sp)});
+
+// Build cards
+const stage=document.getElementById('stage');
+DATA.forEach((d,i)=>{
+  const c=document.createElement('div');c.className='card pos-hidden';c.dataset.idx=i;
+  c.innerHTML=`<div class="conic-ring" style="--accent:${d.accent}"></div>
+<div class="card-inner" style="box-shadow:0 30px 80px rgba(0,0,0,.45)">
+<img class="card-img" src="https://images.unsplash.com/${d.img}?w=600&q=80" alt="${d.title}" loading="lazy"/>
+<div class="accent-bar" style="background:linear-gradient(90deg,${d.accent},#FF6FA3,#00F5CC)"></div>
+<div class="card-body">
+<div class="cat-tag">${d.icon} ${d.tag}</div>
+<div class="card-title" style="background-image:linear-gradient(135deg,#fff,${d.accent})">${d.title}</div>
+<div class="card-desc">${d.desc}</div>
+<div class="card-rating"><span class="stars">★★★★★</span><strong>${d.rating}</strong><span>(${d.count} reviews)</span></div>
+<div class="card-badge">${d.count} creators</div>
+<button class="card-cta" onmouseenter="this.style.borderColor='${d.accent}';this.style.boxShadow='0 0 20px ${d.accent}50'" onmouseleave="this.style.borderColor='rgba(255,255,255,.1)';this.style.boxShadow='none'">Explore Creators →</button>
+</div></div>`;
+  c.addEventListener('click',()=>{if(i!==active)goTo(i)});
+  stage.appendChild(c);
+});
+const cards=[...stage.querySelectorAll('.card')];
+
+// Dots
+const dotsEl=document.getElementById('dots');
+DATA.forEach((_,i)=>{const b=document.createElement('button');b.className='dot';b.addEventListener('click',()=>goTo(i));dotsEl.appendChild(b)});
+const dots=[...dotsEl.querySelectorAll('.dot')];
+
+const posClasses=['pos-far-left','pos-left','pos-center','pos-right','pos-far-right','pos-hidden'];
+function getSlot(idx){let d=idx-active;if(d>N/2)d-=N;if(d<-N/2)d+=N;if(d===-2)return 0;if(d===-1)return 1;if(d===0)return 2;if(d===1)return 3;if(d===2)return 4;return 5}
+
+function render(){
+  const ac=DATA[active];
+  cards.forEach((c,i)=>{posClasses.forEach(p=>c.classList.remove(p));c.classList.add(posClasses[getSlot(i)]);
+    c.querySelector('.card-inner').style.boxShadow='0 20px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06)';
+  });
+  dots.forEach((d,i)=>{d.classList.toggle('active',i===active);d.style.background=i===active?ac.accent:'rgba(255,255,255,.2)'});
+  document.getElementById('catLabel').textContent=ac.title;
+  document.getElementById('catLabel').style.color=ac.accent;
+  // Arrow glow
+  [prevBtn,nextBtn].forEach(b=>{b.onmouseenter=()=>{b.style.borderColor=ac.accent;b.style.boxShadow=`0 0 20px ${ac.accent}50`};b.onmouseleave=()=>{b.style.borderColor='rgba(255,255,255,.14)';b.style.boxShadow='none'}});
+}
+
+function goTo(i){active=((i%N)+N)%N;render();resetAuto()}
+const prevBtn=document.getElementById('prevBtn'),nextBtn=document.getElementById('nextBtn');
+prevBtn.onclick=()=>goTo(active-1);nextBtn.onclick=()=>goTo(active+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')goTo(active-1);if(e.key==='ArrowRight')goTo(active+1)});
+
+// Swipe
+let tx=0;const cw=document.getElementById('carouselWrap');
+cw.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+cw.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(d>50)goTo(active-1);if(d<-50)goTo(active+1)},{passive:true});
+
+// Auto-advance
+function resetAuto(){clearInterval(autoTimer);autoTimer=setInterval(()=>goTo(active+1),5000)}
+resetAuto();render();
+
+// Custom cursor
+const dot=document.getElementById('curDot'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>

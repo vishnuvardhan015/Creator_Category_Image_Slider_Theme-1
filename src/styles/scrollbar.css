@@ -1,0 +1,18 @@
+* {
+  scrollbar-color: rgba(0, 245, 255, 0.36) #080816;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080816;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid #080816;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #00f5ff, #a78bfa);
+}
